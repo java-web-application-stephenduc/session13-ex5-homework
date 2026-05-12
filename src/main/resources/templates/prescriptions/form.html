@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm đơn thuốc</title>
+</head>
+<body>
+<h1>Thêm đơn thuốc mới</h1>
+<p><a th:href="@{/prescriptions}">Quay lại danh sách</a></p>
+<form th:action="@{/prescriptions/new}" th:object="${prescriptionForm}" method="post">
+    <div>
+        <label>Mã bệnh nhân</label>
+        <input type="text" th:field="*{patientCode}" />
+        <div th:if="${#fields.hasErrors('patientCode')}" th:errors="*{patientCode}"></div>
+    </div>
+    <div>
+        <label>Tên bệnh nhân</label>
+        <input type="text" th:field="*{patientName}" />
+        <div th:if="${#fields.hasErrors('patientName')}" th:errors="*{patientName}"></div>
+    </div>
+    <div>
+        <label>Thuốc</label>
+        <select th:field="*{medicineId}">
+            <option th:each="m : ${medicines}" th:value="${m.id}" th:text="${m.name}"></option>
+        </select>
+        <div th:if="${#fields.hasErrors('medicineId')}" th:errors="*{medicineId}"></div>
+    </div>
+    <div>
+        <label>Số lượng</label>
+        <input type="number" th:field="*{quantity}" min="0" />
+        <div th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+    </div>
+    <div>
+        <button type="submit">Lưu</button>
+    </div>
+</form>
+</body>
+</html>

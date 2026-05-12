@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pharmacy - Menu</title>
+</head>
+<body>
+<h1>Pharmacy Management</h1>
+<ul>
+    <li><a th:href="@{/prescriptions}">Xem danh sách đơn thuốc</a></li>
+    <li><a th:href="@{/prescriptions/new}">Thêm đơn thuốc mới</a></li>
+    <li><a th:href="@{/prescriptions/search}">Tìm kiếm đơn thuốc theo mã bệnh nhân</a></li>
+</ul>
+</body>
+</html>

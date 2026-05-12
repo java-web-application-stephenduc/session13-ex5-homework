@@ -1,0 +1,10 @@
+--- PHẦN 1 ----
+So sánh HQL và Native Query:
+- HQL: Là ngôn ngữ truy vấn hướng đối tượng, dựa trên tên Class và Property trong Java. Hibernate sẽ dịch HQL sang SQL
+phù hợp với dialect của hệ quản trị cơ sở dữ liệu.
+- Native Query: Viết trực tiếp bằng SQL thuần, phụ thuộc vào cú pháp đặc thù của từng hệ quản trị cơ sở dữ liệu.
+
+HQL giúp mã nguồn an toàn hơn khi cấu hình Database thay đổi vì nó tách biệt logic truy vấn khỏi cú pháp SQL cụ thể.
+Khi chuyển từ MySQL sang PostgreSQL hoặc Oracle, Hibernate sẽ tự động dịch HQL sang SQL tương ứng thông qua dialect.
+Ngược lại, Native Query gắn chặt với cú pháp SQL của một DBMS nên khi thay đổi hệ quản trị cơ sở dữ liệu,
+mã nguồn dễ bị lỗi và phải chỉnh sửa nhiều.
